@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Christmas Tree - Offline</title>
+    <style>
+        html, body { width: 100%; height: 100%; }
+        body { 
+            margin: 0; overflow: hidden; background-color: #000; 
+            font-family: 'Helvetica Neue', Arial, sans-serif; 
+            user-select: none;
+        }
+
+        #canvas-wrapper {
+            position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+            background: #000; overflow: hidden;
+        }
+
+        #canvas-container { width: 100%; height: 100%; display: block; }
+        #canvas-container canvas { display: block; width: 100%; height: 100%; }
+        
+        /* 摄像头窗口 */
+        #video-container {
+            position: absolute; top: 20px; right: 20px; width: 160px; height: 120px; z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; overflow: hidden;
+            transform: scaleX(-1); /* 镜像翻转 */
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            background: rgba(0,0,0,0.8);
+            transition: opacity 0.5s ease;
+        }
+        #input-video { 
+            width: 100%; height: 100%; object-fit: contain; opacity: 0.5; 
+            position: absolute; top: 0; left: 0;
+        }
+        #skeleton-canvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10;
+            object-fit: contain;
+        }
+
+        /* UI 层 */
+        #ui-layer {
+            position: absolute; top: 28px; left: 28px; z-index: 3; pointer-events: none;
+            max-width: min(300px, calc(100vw - 230px));
+            color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+            transition: opacity 0.5s;
+        }
+
+        h1 {
+            font-weight: 200; letter-spacing: 5px; text-transform: uppercase; font-size: 1.65rem; margin: 0 0 10px 0;
+            white-space: nowrap;
+            background: linear-gradient(to right, #fff, #ffd700, #fff); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .instructions {
+            font-size: 0.8rem; color: #ccc; line-height: 1.7; max-width: 280px;
+            background: rgba(10, 10, 10, 0.48); padding: 12px 16px; border-radius: 10px;
+            border-left: 2px solid #d4af37; backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .highlight { color: #d4af37; font-weight: 600; padding: 0 4px; }
+        #status-text { margin-bottom: 12px; font-size: 1.1rem; color: #fff; font-weight: 500; display: flex; align-items: center; gap: 8px;}
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #555; display: inline-block;}
+
+        /* 按钮 */
+        #upload-btn {
+            pointer-events: auto; 
+            background: rgba(255,255,255,0.1); 
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff; padding: 10px 24px; cursor: pointer; text-transform: uppercase;
+            font-size: 0.75rem; margin-top: 12px; transition: all 0.3s ease; 
+            letter-spacing: 2px; border-radius: 30px;
+        }
+        #upload-btn:hover { background: #fff; color: #000; box-shadow: 0 0 25px rgba(255,255,255,0.4); }
+        #file-input { display: none; }
+        
+        #loading {
+            position: absolute; inset: 0; z-index: 10;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            gap: 14px; padding: 30px; box-sizing: border-box; text-align: center;
+            color: #d4af37; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(5px);
+        }
+        #loading-title { font-size: 1rem; letter-spacing: 4px; font-weight: 400; }
+        #loading-detail { max-width: 440px; color: #ddd; font-size: 0.82rem; line-height: 1.6; letter-spacing: 1px; }
+        #loading-spinner {
+            width: 28px; height: 28px; border: 2px solid rgba(212,175,55,.2);
+            border-top-color: #d4af37; border-radius: 50%; animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* 非阻塞提示条：初始化或摄像头异常时使用，不遮挡画布与上传入口 */
+        #notice {
+            position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+            z-index: 30; display: none; align-items: center; gap: 10px;
+            max-width: min(560px, calc(100vw - 140px));
+            padding: 10px 12px 10px 16px;
+            background: rgba(24, 14, 14, 0.94); color: #f4e9e9;
+            border: 1px solid rgba(255, 120, 120, 0.45); border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+            font-size: 0.82rem; line-height: 1.5; letter-spacing: 0.3px;
+        }
+        #notice.visible { display: flex; }
+        #notice-text { flex: 1 1 auto; }
+        #notice-retry {
+            flex: 0 0 auto; padding: 6px 14px; border: 1px solid #d4af37; border-radius: 20px;
+            background: rgba(212, 175, 55, .16); color: #fff; cursor: pointer;
+            font-size: 0.75rem; letter-spacing: 1px;
+        }
+        #notice-retry:hover { background: #d4af37; color: #000; }
+        #notice-close {
+            flex: 0 0 auto; width: 26px; height: 26px; border: 0; border-radius: 50%;
+            background: rgba(255, 255, 255, .08); color: #c9c9c9; cursor: pointer;
+            font-size: 0.9rem; line-height: 1;
+        }
+        #notice-close:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+
+        /* 沉浸模式切换 */
+        #fullscreen-btn {
+            position: absolute; bottom: 30px; right: 30px; z-index: 20;
+            background: rgba(0,0,0,0.3); color: #d4af37; border: 1px solid rgba(212, 175, 55, 0.3);
+            width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; transition: all 0.3s;
+            backdrop-filter: blur(4px);
+        }
+        #fullscreen-btn:hover { background: #d4af37; color: #000; border-color: #d4af37; }
+
+        @media (max-width: 700px) {
+            #ui-layer { top: 18px; left: 18px; max-width: calc(100vw - 150px); }
+            h1 { font-size: 1.25rem; letter-spacing: 3px; }
+            #status-text { font-size: 0.9rem; }
+            .instructions { font-size: 0.72rem; padding: 10px 12px; }
+            #video-container { top: 12px; right: 12px; width: 112px; height: 84px; }
+            #fullscreen-btn { right: 18px; bottom: 18px; }
+            #notice { left: 12px; right: 12px; bottom: 76px; transform: none; max-width: none; }
+        }
+
+        /* 隐藏 UI 状态 */
+        .hide-ui #ui-layer, 
+        .hide-ui #video-container { 
+            opacity: 0; pointer-events: none; 
+        }
+        .hide-ui #fullscreen-btn { opacity: 0.5; }
+        .hide-ui #fullscreen-btn:hover { opacity: 1; }
+    </style>
+    
+
+</head>
+<body>
+
+    <div id="canvas-wrapper">
+        <div id="canvas-container"></div>
+        
+        <div id="video-container">
+            <video id="input-video" autoplay playsinline muted></video>
+            <canvas id="skeleton-canvas"></canvas>
+        </div>
+
+        <button id="fullscreen-btn" onclick="toggleUI()" title="切换沉浸模式">⛶</button>
+
+        <div id="ui-layer">
+            <h1>Merry Christmas</h1>
+            <div id="status-text"><span class="status-dot" id="status-dot"></span><span id="status-msg">初始化引擎...</span></div>
+            <div class="instructions">
+                • <span class="highlight">握拳</span>：聚合<br/>
+                • <span class="highlight">张手</span>：散开 / 退出聚焦<br/>
+                • <span class="highlight">挥动</span>：旋转星云<br/>
+                • <span class="highlight">捏合</span>：选择照片
+            </div>
+            <button id="upload-btn" onclick="document.getElementById('file-input').click()">上传纪念照片</button>
+            <input type="file" id="file-input" multiple accept="image/*">
+        </div>
+        <div id="loading" role="status" aria-live="polite">
+            <div id="loading-spinner"></div>
+            <div id="loading-title">正在准备本地资源...</div>
+            <div id="loading-detail">首次使用需要允许摄像头权限。</div>
+        </div>
+        <div id="notice" role="alert" aria-live="assertive">
+            <span id="notice-text"></span>
+            <button id="notice-retry" type="button" hidden>重试</button>
+            <button id="notice-close" type="button" aria-label="关闭提示">✕</button>
+        </div>
+    </div>
+
+    <script src="./vendor/offline-runtime.js"></script>
+    <script src="./vendor/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "name": "Magic Christmas Tree Offline",
+  "version": "2.1.1",
+  "runtimeRequiresNetwork": false,
+  "entry": "index.html",
+  "totalBytes": 61060703,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 66,
+      "sha256": "34d700d78aab9170dcd39133bc484fac354b21b0196ddac0895c713bdbd6fe0b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5261,
+      "sha256": "dffa90e78ee0c19ff116416836df09f4144fd6b97de2b6b55cfcc254c9f47ae6"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 1927,
+      "sha256": "9a082452fbc47dffc0237754c4a92d257ceafaa0b3795ad955f1fa7ac61e52fe"
+    },
+    {
+      "path": "index.html",
+      "bytes": 7371,
+      "sha256": "65bfb5609462c7a3f79655d3136f0acabf733041e588fec7d2bac01e66d98977"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 15210,
+      "sha256": "e87d0f82a88fa1ca43fbc6a39bf3f4be4b7e9e0eb082ff1bb29ca96fa360af58"
+    },
+    {
+      "path": "package.json",
+      "bytes": 578,
+      "sha256": "70909014744061127a0c0373b9241008fcc95a42a55b97e606241ef3c1fe28db"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "bytes": 4047,
+      "sha256": "e5f95191a3d23619cf1d982649f1c19ccbb001997ffab3e8e0ba3819b59afc19"
+    },
+    {
+      "path": "scripts/package-offline.mjs",
+      "bytes": 2314,
+      "sha256": "1d430c508bcee3fcfee2b527594bba4dbaec855dcc1d20a3df55abec70813997"
+    },
+    {
+      "path": "scripts/verify-offline.mjs",
+      "bytes": 9073,
+      "sha256": "1e3a85c65603aea673f7933b06663178f49650ac55ee7d4c19b6822b0873df1a"
+    },
+    {
+      "path": "src/gesture.js",
+      "bytes": 5122,
+      "sha256": "7dfe6416b98374850dc39d342b96c595f121149412d7537fcd8255dee8988694"
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 38782,
+      "sha256": "5b71bc9cdaf97fb7bdc331950ccd1c5aa3da5350ff2472fec59b9b0ff7c99524"
+    },
+    {
+      "path": "src/offline-runtime.js",
+      "bytes": 627,
+      "sha256": "1d4ef9b8e850dc4df866fbe317a989375a020030c7c82bf01f6ace582d8bedaf"
+    },
+    {
+      "path": "src/photo-layout.js",
+      "bytes": 1519,
+      "sha256": "33d4e02ffcadadb97da8054d8e57ccee5b1d9779a8182419486248f807e33c9b"
+    },
+    {
+      "path": "src/photo-selection.js",
+      "bytes": 2738,
+      "sha256": "6144a1d7c18f8d6752c95a71ea01d25bc9217140ac130d20070e4c54952aee24"
+    },
+    {
+      "path": "tests/gesture.test.mjs",
+      "bytes": 6616,
+      "sha256": "f343d5c0b4334b48034ee504e6353c0c9433acb5ee6ecc488113c5889063ed33"
+    },
+    {
+      "path": "tests/photo-layout.test.mjs",
+      "bytes": 3032,
+      "sha256": "3584e3860191cb23d112a9293eb909df909cbd34fc10c7db87dc27258c77bb11"
+    },
+    {
+      "path": "tests/photo-selection.test.mjs",
+      "bytes": 4300,
+      "sha256": "df3856bf430fb20bdf74d667966e1435141724fcb0bebfca35056424d16145bd"
+    },
+    {
+      "path": "vendor/MEDIAPIPE-LICENSE.txt",
+      "bytes": 12331,
+      "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
+    },
+    {
+      "path": "vendor/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "path": "vendor/app.js",
+      "bytes": 1380521,
+      "sha256": "637c65599f7ff98d558bdecf3721204a8a040d3ed934e973b0f86af820fc76a4"
+    },
+    {
+      "path": "vendor/mediapipe/hand_landmarker.embedded.js",
+      "bytes": 10425505,
+      "sha256": "e24a1b63a3f14f8d1d12bc320f03320b5dff1bcd47ac111624fe4493ec872893"
+    },
+    {
+      "path": "vendor/mediapipe/hand_landmarker.task",
+      "bytes": 7819105,
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+    },
+    {
+      "path": "vendor/mediapipe/vision_wasm_internal.embedded.js",
+      "bytes": 12422358,
+      "sha256": "52c6d82c1069ca6a816d86afc1ff3445fa29d1e8a0222b13be142ebd52d28ea7"
+    },
+    {
+      "path": "vendor/mediapipe/vision_wasm_internal.js",
+      "bytes": 249056,
+      "sha256": "efebf9d676d8828c31e7c0d9718c5c80de8a3de084e97aa3ea5472a5346c518e"
+    },
+    {
+      "path": "vendor/mediapipe/vision_wasm_internal.wasm",
+      "bytes": 9067661,
+      "sha256": "0431b3bacfcb26d91d800450216b305b9378f4e063d78c2e85a944aba432e0dd"
+    },
+    {
+      "path": "vendor/mediapipe/vision_wasm_nosimd_internal.embedded.js",
+      "bytes": 11185098,
+      "sha256": "097f12cbdd01db34ebf6474903fd5e7cb5ab278d73fa4d09a06ae030ff47e8f1"
+    },
+    {
+      "path": "vendor/mediapipe/vision_wasm_nosimd_internal.js",
+      "bytes": 248823,
+      "sha256": "e51fa49f60493d7122d26e6fcb45d4031a3247a05d83b3f62e5155653a89d8f8"
+    },
+    {
+      "path": "vendor/mediapipe/vision_wasm_nosimd_internal.wasm",
+      "bytes": 8139954,
+      "sha256": "737830aab48e77ff5e6c1826f15801cfb2d68dbb622b3b39c3d7528334b73f94"
+    },
+    {
+      "path": "vendor/offline-runtime.js",
+      "bytes": 627,
+      "sha256": "1d4ef9b8e850dc4df866fbe317a989375a020030c7c82bf01f6ace582d8bedaf"
+    }
+  ]
+}
